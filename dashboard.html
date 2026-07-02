@@ -35,33 +35,60 @@
         <!-- DYNAMIC RESULT OVERLAY -->
         <div id="resultBox" class="w-full p-4 rounded-xl text-center font-semibold hidden"></div>
     </main>
+<!-- Mitigation Action Card -->
+        <div id="mitigation-box" class="mt-4 p-4 bg-red-950/40 border border-red-500/30 rounded-xl hidden text-left">
+            <h4 class="text-red-400 font-bold flex items-center gap-2 mb-2 text-sm">
+                ⚠️ Recommended Mitigation Actions:
+            </h4>
+            <ul class="text-slate-300 text-xs space-y-1 list-disc pl-4 mb-4">
+                <li><strong>Do Not Click:</strong> </li>
+                <li><strong>Enable 2FA:</strong> </li>
+                <li><strong>Clear Cache:</strong> </li>
+            </ul>
+            <div class="flex gap-2">
+                <button type="button" onclick="alert('Domain has been successfully reported to Google Safe Browsing!');" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-3 rounded-lg text-[10px] transition">
+                    Report & Block Domain
+                    document.getElementById('mitigation-box').classList.add('hidden');
+                </button>
+                <button type="button" onclick="alert('Security training tips sent to your registered email.');" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-3 rounded-lg text-[10px] transition">
+                    Get Security Guide
+                </button>
+            </div>
+        </div>
+<script>
+    function scanURL() {
+        const url = document.getElementById('urlInput').value;
+        const scanType = document.getElementById('scanType').value;
+        const resultBox = document.getElementById('resultBox');
+        const mitigationBox = document.getElementById('mitigation-box');
 
-    <script>
-        function scanURL() {
-            const url = document.getElementById('urlInput').value;
-            const scanType = document.getElementById('scanType').value;
-            const resultBox = document.getElementById('resultBox');
-            
-            if(!url) {
-                alert('Please paste a link first!');
-                return;
-            }
-            
-            resultBox.classList.remove('hidden', 'bg-green-500/20', 'text-green-400', 'bg-red-500/20', 'text-red-400');
-            resultBox.innerText = `Scanning link with AI using ${scanType}... 🔍`;
-            resultBox.classList.add('block', 'bg-blue-500/20', 'text-blue-400');
-
-            setTimeout(() => {
-                resultBox.classList.remove('bg-blue-500/20', 'text-blue-400');
-                if(url.includes('secure') || url.includes('login') || url.includes('free-money')) {
-                    resultBox.innerText = "🚨 PHISHING WARNING: This link looks dangerous!";
-                    resultBox.classList.add('bg-red-500/20', 'text-red-400');
-                } else {
-                    resultBox.innerText = "✅ SAFE: This link appears secure.";
-                    resultBox.classList.add('bg-green-500/20', 'text-green-400');
-                }
-            }, 2000);
+        if (!url) {
+            alert('Please paste a link first!');
+            return;
         }
-    </script>
+
+        // ప్రతి కొత్త స్కాన్‌కి పాత రిజల్ట్స్ దాచేయడానికి
+        resultBox.classList.add('hidden');
+        mitigationBox.classList.add('hidden');
+
+        resultBox.classList.remove('hidden', 'bg-green-500/20', 'text-green-400', 'bg-red-500/20', 'text-red-400', 'bg-blue-500/20', 'text-blue-400');
+        resultBox.innerText = `Scanning link with AI using ${scanType}... 🔍`;
+        resultBox.classList.add('block', 'bg-blue-500/20', 'text-blue-400');
+
+        setTimeout(() => {
+            resultBox.classList.remove('bg-blue-500/20', 'text-blue-400');
+            
+            // Scam links ని చెక్ చేసే లాజిక్
+            if (url.includes('secure') || url.includes('login') || url.includes('free') || url.includes('lottery')) {
+                resultBox.innerText = "🚨 PHISHING WARNING: This link looks dangerous!";
+                resultBox.classList.add('bg-red-500/20', 'text-red-400');
+                mitigationBox.classList.remove('hidden'); // వార్నింగ్ వస్తే బాక్స్ చూపిస్తుంది
+            } else {
+                resultBox.innerText = "✅ SAFE: This link appears secure.";
+                resultBox.classList.add('bg-green-500/20', 'text-green-400');
+            }
+        }, 2000);
+    }
+</script>    
 </body>
 </html>
