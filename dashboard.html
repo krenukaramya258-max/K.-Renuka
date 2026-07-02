@@ -46,9 +46,8 @@
                 <li><strong>Clear Cache:</strong> </li>
             </ul>
             <div class="flex gap-2">
-                <button type="button" onclick="alert('Domain has been successfully reported to Google Safe Browsing!');" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-3 rounded-lg text-[10px] transition">
+                <button type="button" onclick="alert('Domain has been successfully reported to Google Safe Browsing!'); document.getElementById('mitigation-box').classList.add('hidden');" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-3 rounded-lg text-[10px] transition">
                     Report & Block Domain
-                    document.getElementById('mitigation-box').classList.add('hidden');
                 </button>
                 <button type="button" onclick="alert('Security training tips sent to your registered email.');" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-3 rounded-lg text-[10px] transition">
                     Get Security Guide
